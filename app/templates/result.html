@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result - Customer Categorizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container result-container">
+        <div class="result-badge">Persona Identified</div>
+        <div class="label-title">Customer Segment</div>
+        <div class="metric">Segment #{{ cluster }}</div>
+        
+        <div class="divider"></div>
+        
+        <div class="label-title">Behavior Profile</div>
+        <div class="response-box">
+            {{ response }}
+        </div>
+
+        <a href="/" class="back-link">← Back to Analysis</a>
+    </div>
+</body>
+</html>

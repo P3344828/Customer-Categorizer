@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Categorizer - Machine Learning Insights</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Customer Categorizer</h1>
+        <p class="subtitle">Machine Learning powered persona segmentation system.</p>
+        
+        <form action="/predict" method="post">
+            <div class="form-group">
+                <label for="income">Annual Income ($)</label>
+                <input type="number" id="income" name="income" placeholder="e.g. 55000" required>
+            </div>
+            
+            <div class="grid">
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" placeholder="35" required>
+                </div>
+                <div class="form-group">
+                    <label for="children">Total Children</label>
+                    <input type="number" id="children" name="children" placeholder="1" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="total_spent">Total Spending ($)</label>
+                <input type="number" id="total_spent" name="total_spent" placeholder="1200" required>
+            </div>
+
+            <div class="grid">
+                <div class="form-group">
+                    <label for="total_purchases">Total Purchases</label>
+                    <input type="number" id="total_purchases" name="total_purchases" placeholder="15" required>
+                </div>
+                <div class="form-group">
+                    <label for="education">Education Level</label>
+                    <select id="education" name="education">
+                        <option value="0">Graduate</option>
+                        <option value="1">Postgraduate</option>
+                        <option value="2">Undergraduate</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit">Analyze Persona</button>
+        </form>
+    </div>
+</body>
+</html>
