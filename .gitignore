@@ -25,9 +25,5 @@ catboost_info/
 .DS_Store
 Thumbs.db
 
-# Temporary diagnostic files
-diagnose.py
-diagnose_run.py
-run_error.txt
 
 

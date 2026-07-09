@@ -65,9 +65,9 @@ python main.py
 
 ### 3. Launch Prediction Portal
 ```bash
-uvicorn app.main:app --reload
+python app/main.py
 ```
-Visit [http://localhost:8000](http://localhost:8000) to use the real-time segmentation engine.
+Visit [http://localhost:8001](http://localhost:8001) to use the real-time segmentation engine.
 
 ---
 
