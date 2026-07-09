@@ -4,23 +4,128 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analysis Result - Customer Categorizer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <div class="container result-container">
+    <div class="glow-bg"></div>
+
+    <!-- Mappings based on trained customer behavior statistics -->
+    {% if cluster == 0 %}
+        {% set avg_income = 35000 %}
+        {% set avg_spent = 120 %}
+        {% set avg_purchases = 6 %}
+        {% set theme_class = "value-shopper" %}
+        {% set persona_icon = "🏷️" %}
+        {% set description = "This customer focuses on deals and discount offerings, and shows lower-end annual spending." %}
+        {% set recommendations = "Target with inventory clearances, discount vouchers, and mobile push notifications for flash deals." %}
+    {% elif cluster == 1 %}
+        {% set avg_income = 78000 %}
+        {% set avg_spent = 1400 %}
+        {% set avg_purchases = 22 %}
+        {% set theme_class = "premium-shopper" %}
+        {% set persona_icon = "👑" %}
+        {% set description = "High-income individual exhibiting high luxury spend, especially across premium categories like wine and meat." %}
+        {% set recommendations = "Target with exclusive VIP early access, premium catalog print mailings, personal manager invites, and high-tier rewards." %}
+    {% elif cluster == 2 %}
+        {% set avg_income = 48000 %}
+        {% set avg_spent = 280 %}
+        {% set avg_purchases = 11 %}
+        {% set theme_class = "family-shopper" %}
+        {% set persona_icon = "🏡" %}
+        {% set description = "Moderate spending profile, typically with children or teens at home. Tends to buy family and household bundles." %}
+        {% set recommendations = "Target with family pack discounts, back-to-school promotional emails, and bulk buy incentives." %}
+    {% else %}
+        {% set avg_income = 64000 %}
+        {% set avg_spent = 850 %}
+        {% set avg_purchases = 18 %}
+        {% set theme_class = "active-shopper" %}
+        {% set persona_icon = "⚡" %}
+        {% set description = "Highly active customer with frequent web, store, and catalog purchases. Highly responsive to active campaigns." %}
+        {% set recommendations = "Target with multi-buy discounts, loyalty tier points boost, and personalized weekly newsletters." %}
+    {% endif %}
+
+    <div class="container result-container {{ theme_class }}">
         <div class="result-badge">Persona Identified</div>
+        
+        <div class="persona-icon-container">
+            <span class="persona-large-icon">{{ persona_icon }}</span>
+        </div>
+
         <div class="label-title">Customer Segment</div>
         <div class="metric">Segment #{{ cluster }}</div>
         
-        <div class="divider"></div>
-        
-        <div class="label-title">Behavior Profile</div>
         <div class="response-box">
             {{ response }}
         </div>
 
-        <a href="/" class="back-link">← Back to Analysis</a>
+        <p class="persona-desc">{{ description }}</p>
+
+        <div class="divider"></div>
+
+        <!-- Comparative Dashboard -->
+        <div class="dashboard-section">
+            <h3 class="dash-title">Metric Comparisons</h3>
+            
+            <!-- Income Compare -->
+            <div class="compare-group">
+                <div class="compare-labels">
+                    <span class="metric-name">Annual Income</span>
+                    <span class="metric-values">User: <strong>${{ "{:,.0f}".format(input_income) }}</strong> vs Avg: <strong>${{ "{:,.0f}".format(avg_income) }}</strong></span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-bar user-bar" style="width: {{ (input_income / 120000 * 100) | int if input_income < 120000 else 100 }}%"></div>
+                    <div class="progress-bar avg-bar" style="width: {{ (avg_income / 120000 * 100) | int }}%"></div>
+                </div>
+            </div>
+
+            <!-- Spending Compare -->
+            <div class="compare-group">
+                <div class="compare-labels">
+                    <span class="metric-name">Total Spending</span>
+                    <span class="metric-values">User: <strong>${{ "{:,.0f}".format(input_spent) }}</strong> vs Avg: <strong>${{ "{:,.0f}".format(avg_spent) }}</strong></span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-bar user-bar" style="width: {{ (input_spent / 2500 * 100) | int if input_spent < 2500 else 100 }}%"></div>
+                    <div class="progress-bar avg-bar" style="width: {{ (avg_spent / 2500 * 100) | int }}%"></div>
+                </div>
+            </div>
+
+            <!-- Purchases Compare -->
+            <div class="compare-group">
+                <div class="compare-labels">
+                    <span class="metric-name">Total Purchases</span>
+                    <span class="metric-values">User: <strong>{{ input_purchases }}</strong> vs Avg: <strong>{{ avg_purchases }}</strong></span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-bar user-bar" style="width: {{ (input_purchases / 30 * 100) | int if input_purchases < 30 else 100 }}%"></div>
+                    <div class="progress-bar avg-bar" style="width: {{ (avg_purchases / 30 * 100) | int }}%"></div>
+                </div>
+            </div>
+            
+            <div class="legend">
+                <span class="legend-item"><span class="legend-dot user-dot"></span> This Customer</span>
+                <span class="legend-item"><span class="legend-dot avg-dot"></span> Segment Average</span>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Strategy Box -->
+        <div class="strategy-section">
+            <h3 class="dash-title">Recommended Marketing Strategy</h3>
+            <div class="strategy-card">
+                <span class="strategy-icon">🎯</span>
+                <p class="strategy-text">{{ recommendations }}</p>
+            </div>
+        </div>
+
+        <a href="/" class="back-link">
+            <svg class="back-arrow" viewBox="0 0 24 24" width="16" height="16">
+                <path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+            </svg>
+            <span>Back to Analysis</span>
+        </a>
     </div>
 </body>
 </html>

@@ -12,6 +12,7 @@ def test_prediction_endpoint():
         "income": 50000,
         "age": 35,
         "children": 1,
+        "marital_status": 1,
         "total_spent": 1000,
         "total_purchases": 10,
         "education": 2
@@ -20,4 +21,5 @@ def test_prediction_endpoint():
     response = client.post("/predict", data=payload)
     # Could be 200 (renders result.html) or json error
     assert response.status_code == 200
+
 

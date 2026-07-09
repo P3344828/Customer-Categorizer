@@ -64,17 +64,20 @@ graph LR
   - `income` (float): Annual income.
   - `age` (int): Customer's age.
   - `children` (int): Number of children.
+  - `marital_status` (int): Binary marital status (1 for Married/Together, 0 for Single/Divorced/Widowed/Alone).
   - `total_spent` (float): Aggregate spending amount.
   - `total_purchases` (int): Total number of purchases made.
-  - `education` (int): Ordinal encoded education level (0-4).
+  - `education` (int): Ordinal encoded education level (0 = Basic, 1 = 2n Cycle, 2 = Graduation, 3 = Master, 4 = PhD).
 - **Internal Logic**:
-  - Maps the 6 inputs to the 21 features required by the pipeline.
+  - Maps the 7 inputs to the 21 features required by the pipeline.
   - Approximates secondary features (e.g., `Wines = total_spent * 0.5`) based on EDA correlation coefficients.
+  - Ensures consistent purchase channel sum: `Web + Catalog + Store = Total Purchases`.
   - Loads `scaler.pkl` to normalize the array.
-- **Output**: Returns `result.html` with a context variable containing the mapped Behavior Profile (e.g., `"High-Spending / Premium Customer"`).
+- **Output**: Returns `result.html` with a context variables rendering a custom glassmorphic dashboard detailing comparative averages, visual badges, and personalized marketing advice.
 
 ---
 
 ### 4. Testing Strategy (`pytest`)
 - **Pipeline Tests**: Uses static dictionary mock data to ensure `data_preprocessing` correctly calculates derivations (like `Age`) and drops prohibited columns without needing the actual 20MB CSV dataset.
-- **API Tests**: Uses FastAPI's `TestClient` to fire a mock `POST` request to `/predict` ensuring a `200 OK` status and correct HTML rendering.
+- **API Tests**: Uses FastAPI's `TestClient` to fire a mock `POST` request to `/predict` containing all parameters (including `marital_status`) ensuring a `200 OK` status and correct HTML rendering.
+

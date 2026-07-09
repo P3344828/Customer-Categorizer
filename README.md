@@ -43,7 +43,7 @@ This project solves the problem in two phases:
 ├── data/                   # Dataset (marketing_campaign.csv)
 ├── src/                    # Modular Pipeline (Preprocessing, Training, Eval)
 ├── models/                 # Serialized AI Brains (.pkl)
-├── notebooks/              # Elite Research Notebooks (EDA, Engineering)
+├── notebooks/              # Research Notebooks (EDA, Engineering)
 ├── main.py                 # System Orchestrator
 └── app/main.py             # Real-time Prediction API (FastAPI)
 ```

@@ -3,9 +3,7 @@ numpy
 matplotlib
 seaborn
 scikit-learn
-yellowbrick
 joblib
-notebook
 fastapi
 uvicorn
 jinja2
@@ -18,4 +16,6 @@ statsmodels
 kaleido
 pytest
 httpx
-kneed
+setuptools
+
+
